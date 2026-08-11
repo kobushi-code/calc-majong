@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12372a" />
+  <title>点卓 — 雀魂点数計算</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div><p class="eyebrow">雀魂 四人麻雀</p><h1>点数計算</h1></div>
+    <button id="resetButton" class="icon-button">やり直す</button>
+  </header>
+
+  <section id="resultCard" class="result-card waiting" aria-live="polite">
+    <p id="resultLabel" class="result-label">牌を14枚選んでください</p>
+    <div id="resultMain" class="result-main">あと 14<span>枚</span></div>
+    <p id="resultDetail" class="result-detail">最後に選んだ牌を和了牌として判定します</p>
+    <div id="yakuList" class="yaku-list" hidden></div>
+    <div id="limitBadge" class="limit-badge" hidden></div>
+  </section>
+
+  <section class="hand-panel">
+    <div class="section-head"><strong>手牌</strong><div><span id="tileCount">0 / 14</span><button id="clearTilesButton" class="clear-tiles-button">牌を全削除</button></div></div>
+    <div id="hand" class="hand empty"><p>下の牌をタップ</p></div>
+    <div id="meldArea" class="meld-area" hidden></div>
+    <div id="doraArea" class="dora-area" hidden></div>
+    <p class="hand-help">牌をタップすると1枚戻せます。赤5は通常の5として計算します。</p>
+  </section>
+
+  <section class="tile-picker" aria-label="牌を選択">
+    <div class="picker-tools">
+      <span id="inputHint">手牌を選択</span>
+      <div class="mini-choice">
+        <button class="active" data-input-mode="tile">手牌</button>
+        <button data-input-mode="chi">チー</button>
+        <button data-input-mode="pon">ポン</button>
+        <button data-input-mode="ankan">暗槓</button>
+        <button data-input-mode="minkan">明槓</button>
+        <button data-input-mode="dora">ドラ表示牌</button>
+      </div>
+    </div>
+    <div id="tiles"></div>
+  </section>
+
+  <section class="conditions">
+    <div class="choice-row two" role="group" aria-label="あがり方">
+      <button class="choice active" data-field="winType" data-value="ron">ロン</button>
+      <button class="choice" data-field="winType" data-value="tsumo">ツモ</button>
+    </div>
+    <div class="choice-row two" role="group" aria-label="親子">
+      <button class="choice active" data-field="dealer" data-value="false">子</button>
+      <button class="choice" data-field="dealer" data-value="true">親</button>
+    </div>
+    <label class="toggle"><input id="riichi" type="checkbox" /><span>立直</span><small>門前リーチを宣言</small></label>
+    <div class="extras">
+      <div class="extras-title">詳細条件</div>
+      <div class="select-row"><label for="roundWind">場風</label><select id="roundWind"><option value="1">東</option><option value="2">南</option></select></div>
+      <div class="select-row"><label for="seatWind">自風</label><select id="seatWind"><option value="1">東</option><option value="2" selected>南</option><option value="3">西</option><option value="4">北</option></select></div>
+      <div class="special-grid">
+        <label><input id="doubleRiichi" type="checkbox" />ダブル立直</label>
+        <label><input id="ippatsu" type="checkbox" />一発</label>
+        <label><input id="lastTile" type="checkbox" />海底／河底</label>
+        <label><input id="afterKan" type="checkbox" />嶺上／槍槓</label>
+      </div>
+      <div class="counter-row"><label>本場</label><div class="stepper"><button data-step="honba" data-delta="-1">−</button><output id="honbaOutput">0</output><button data-step="honba" data-delta="1">＋</button></div></div>
+      <div class="counter-row"><label>供託</label><div class="stepper"><button data-step="sticks" data-delta="-1">−</button><output id="sticksOutput">0</output><button data-step="sticks" data-delta="1">＋</button></div></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/dist/app.js"></script>
+</body>
+</html>

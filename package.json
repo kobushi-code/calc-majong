@@ -1,0 +1,19 @@
+{
+  "name": "mahjong-score",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --platform=browser --format=esm --inject:src/process-shim.js --outfile=dist/app.js",
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "assert": "^2.1.0",
+    "process": "^0.11.10",
+    "riichi": "1.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.8"
+  }
+}
